@@ -118,7 +118,7 @@ def _k8s_node_info() -> dict:
         return {}
 
 
-def _parse_mxl_info(text: str) -> dict:
+def _parse_mxl_info(text: str) -> dict:  # noqa: C901
     """Parse `mxl-info` 'key: value' lines into a normalised flow dict."""
     raw: dict[str, str] = {}
     for line in text.splitlines():

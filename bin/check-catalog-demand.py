@@ -395,7 +395,7 @@ def _covered_roles(entry_path, entry):
     return {role, "source"}, tp
 
 
-def main():
+def main():  # noqa: C901, PLR0912, PLR0915
     failures = []
 
     entries = []

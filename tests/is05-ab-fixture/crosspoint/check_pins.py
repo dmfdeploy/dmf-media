@@ -94,7 +94,7 @@ def check_chart(fixture: Path, chart: Path, lines: dict) -> list[str]:
     return problems
 
 
-def check(fixture: Path, chart: Path | None = None) -> list[str]:
+def check(fixture: Path, chart: Path | None = None) -> list[str]:  # noqa: C901, PLR0912
     problems: list[str] = []
     for manifest in sorted((fixture / "manifests").glob("*.yaml")):
         for n, text in enumerate(manifest.read_text().splitlines(), 1):
