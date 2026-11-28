@@ -26,7 +26,8 @@ text says so.
 
 ### Prerequisites
 
-- **Python 3.12 or later.** CI runs on Ubuntu 24.04, whose `python3` is 3.12.
+- **Python 3.12 or later.** CI's conformance job uses Ubuntu 24.04's Python 3.12;
+  its `ansible` job sets Python 3.13.
 - **[Helm](https://helm.sh/).** CI installs it with `azure/setup-helm`. The
   catalog check and the conformance tests run it. See
   [What happens without Helm](#what-happens-without-helm).
@@ -57,8 +58,8 @@ CI's lint job installs the `ansible` package, which includes `ansible-core`.
 `ansible-galaxy` installs the collections into `~/.ansible/collections`,
 outside the virtual environment, where other projects can see them. To keep
 them in a folder of your own, set `ANSIBLE_COLLECTIONS_PATH` to a folder
-outside the clone before you run `ansible-galaxy` and the checks. A folder
-inside the clone makes `yamllint .` fail on the collection files.
+outside the clone before you run `ansible-galaxy` and the checks. An unignored
+folder inside the clone can make `yamllint .` fail on the collection files.
 
 ### Run the fast checks
 
