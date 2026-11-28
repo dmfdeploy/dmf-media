@@ -195,8 +195,8 @@ The `ci` workflow has these jobs:
 The `is05-ab-fixture` workflow runs the pin check and the cluster run from the
 table in the cluster and container section. The `guard` workflow scans for
 secrets and vulnerabilities, lints the workflow files, and checks commit
-subjects and the issue link. The `DCO`
-workflow checks sign-offs. Those three run in CI only. No check needs an
+subjects. The `issue-link` workflow checks the issue link in the PR body. The `DCO`
+workflow checks sign-offs. Those four run in CI only. No check needs an
 existing cluster, a cloud account, or a secret. The `is05-ab-fixture` run
 creates its own temporary kind cluster.
 
@@ -254,8 +254,9 @@ CI checks each of these.
   vulnerability scans.
 
 Also leave agent session links out of commit messages and the PR body. The
-`guard` workflow rejects one known session-link format. It can't recognize
-every tool's links, so reviewers look for them too.
+`guard` workflow rejects one known session-link format in commit messages, and the
+`issue-link` workflow rejects it in the PR body. They can't recognize every
+tool's links, so reviewers look for them too.
 
 ## Developer Certificate of Origin (DCO)
 
