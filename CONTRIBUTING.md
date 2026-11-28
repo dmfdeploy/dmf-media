@@ -48,7 +48,7 @@ such as `python3.13`, in place of `python3`.
 python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install ansible-core ansible-lint yamllint pyyaml==6.0.4 jsonschema==4.26.0
+python -m pip install ansible-core ansible-lint yamllint ruff==0.17.6 pyyaml==6.0.4 jsonschema==4.26.0
 ansible-galaxy collection install -r requirements.yml
 ```
 
@@ -69,6 +69,7 @@ active, before you push. They take under a minute together.
 ```bash
 yamllint .
 ansible-lint . -p
+ruff check .
 for pb in playbooks/*.yml; do
   echo "=== syntax-check: $pb ==="
   ansible-playbook "$pb" --syntax-check
@@ -96,6 +97,7 @@ helm lint charts/nmos-crosspoint
 | --- | --- | --- |
 | `yamllint .` | Checks the YAML structure | A few seconds |
 | `ansible-lint . -p` | Lints the playbooks and roles | About 10 seconds |
+| `ruff check .` | Checks the function rules in the Python files | A few seconds |
 | Syntax check | Checks every playbook in `playbooks/` | A few seconds |
 | `helm lint` | Lints one chart | About a second per chart |
 | `bin/check-catalog-demand.py` | Renders the chart and compares its resource demand with the catalog entry | Under a second |
@@ -184,10 +186,15 @@ in [dev/lima/README.md](dev/lima/README.md).
 
 ### What CI runs
 
+Run `ruff check .` to check the function rules. For the policy, see
+[CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
+A required check fails a PR that raises the number of `# noqa` marks for those
+rules.
+
 The `ci` workflow has these jobs:
 
 - **`ansible`** installs the newest `ansible` package, Helm and PyYAML, then
-  runs `yamllint`, `ansible-lint`, the syntax check, `helm lint` and the
+  runs `yamllint`, `ansible-lint`, `ruff check .`, the syntax check, `helm lint` and the
   catalog check from the fast checks. The syntax check and `helm lint` fail
   when they find no playbooks or charts.
 - **`conformance`** installs the pinned `pyyaml` and `jsonschema`, then checks

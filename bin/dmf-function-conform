@@ -280,7 +280,7 @@ def parse_utc(text):
     return datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
 
 
-def check_revocation(args, descriptors, report):
+def check_revocation(args, descriptors, report):  # noqa: C901, PLR0912
     """descriptors: list of (where, publisher, key, version)."""
     if not args.revocation:
         if args.require_revocation:
@@ -341,7 +341,7 @@ def check_unique_port_names(where, desc, report):
             first[name] = index
 
 
-def check_package(pkg_dir, args, schema, report, descriptors):
+def check_package(pkg_dir, args, schema, report, descriptors):  # noqa: C901, PLR0912, PLR0915
     where = pkg_dir
     desc_path = os.path.join(pkg_dir, "dmf-function.yaml")
     chart_path = os.path.join(pkg_dir, "Chart.yaml")

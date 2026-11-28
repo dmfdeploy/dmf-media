@@ -206,7 +206,7 @@ class Viewer:
         return (classify(raw), raw)
 
 
-def wait_for_pattern(viewer: Viewer, want: str, since: float, bound: float, out: Path, tag: str) -> dict:
+def wait_for_pattern(viewer: Viewer, want: str, since: float, bound: float, out: Path, tag: str) -> dict:  # noqa: PLR0913
     """Sample the preview every 100 ms until it shows `want` or `bound` passes."""
     samples = []
     last_other = None
@@ -869,7 +869,7 @@ def run_nmos_testing(out: Path, sender_pods: tuple[str, ...] = ()) -> dict:
     return results
 
 
-def main() -> int:
+def main() -> int:  # noqa: PLR0915
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--skip-nmos-testing", action="store_true")
