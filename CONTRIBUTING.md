@@ -47,7 +47,7 @@ such as `python3.13`, in place of `python3`.
 python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install ansible-core ansible-lint yamllint pyyaml==6.0.3 jsonschema==4.26.0
+python -m pip install ansible-core ansible-lint yamllint pyyaml==6.0.4 jsonschema==4.26.0
 ansible-galaxy collection install -r requirements.yml
 ```
 
@@ -55,7 +55,10 @@ CI's lint job installs the `ansible` package, which includes `ansible-core`.
 `ansible-core` plus the collections is enough to run the checks here. The
 `pyyaml` and `jsonschema` versions are the ones the conformance job pins.
 `ansible-galaxy` installs the collections into `~/.ansible/collections`,
-outside the virtual environment, where other projects can see them.
+outside the virtual environment, where other projects can see them. To keep
+them in a folder of your own, set `ANSIBLE_COLLECTIONS_PATH` to a folder
+outside the clone before you run `ansible-galaxy` and the checks. A folder
+inside the clone makes `yamllint .` fail on the collection files.
 
 ### Run the fast checks
 
@@ -102,6 +105,26 @@ To check a package under `packages/`, run `python3 bin/dmf-function-conform
 packages/<key>`. CI does this for every package once the directory exists. It
 doesn't exist yet. The [schema README](schemas/README.md) describes what the
 tool checks.
+
+### Add a conformance case
+
+`tests/conformance/cases.yaml` lists every case, and each fixture is a package
+directory under `tests/conformance/fixtures/`. To add a case that the tool must
+reject:
+
+1. Copy the good fixture it derives from, such as
+   `fixtures/good/video-sender`, to a new directory under `fixtures/bad/`.
+2. Break one thing in the copy, such as a field in `dmf-function.yaml`.
+3. Add an entry to the `bad` list in `cases.yaml` with a `name`, the `twin`
+   (the `name` of the good case that you copied), `dirs` (the new directory,
+   relative to `fixtures/`) and `expect` (text that the violation message
+   contains).
+4. Run `python3 -m unittest discover -s tests/conformance -v`. The new case
+   appears as `test_bad_<name>`, with each `-` in the name changed to `_`.
+
+A case that the tool must accept goes under `fixtures/good/` and in the `good`
+list, with `name` and `dirs` only. The test count in the preceding table goes up by
+one for each case.
 
 ### What happens without Helm
 
@@ -216,9 +239,9 @@ CI checks each of these.
   points at this repo. If your change has no issue, such as a typo fix, a
   maintainer can add the `no-issue` label. Only maintainers can add labels, so
   if you open the pull request from a fork, ask in the PR. The check runs when
-  you open the pull request, push a commit, or edit the PR body. Adding a label
-  doesn't run it, so after a maintainer adds `no-issue`, edit the PR body or
-  push a commit to run the check again.
+  you open the pull request, reopen it, push a commit, edit the PR body, or add
+  or remove a label (the `on:` trigger list in `issue-link.yml`). After a
+  maintainer adds `no-issue`, nothing more is needed.
 - **A DCO sign-off on every commit.** Use `git commit -s`. See the next section.
 - **Conventional commit subjects.** Use `type(scope): summary`, with one
   optional scope. The scope may use only `a-z`, `0-9`, `.`, `_` and `-`. The types are `feat`, `fix`, `docs`, `chore`, `refactor`, `test`,
