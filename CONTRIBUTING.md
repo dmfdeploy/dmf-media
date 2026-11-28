@@ -114,18 +114,29 @@ directory under `tests/conformance/fixtures/`. To add a case that the tool must
 reject:
 
 1. Copy the good fixture it derives from, such as
-   `fixtures/good/video-sender`, to a new directory under `fixtures/bad/`.
+   `tests/conformance/fixtures/good/video-sender`, to a new directory under
+   `tests/conformance/fixtures/bad/`.
 2. Break one thing in the copy, such as a field in `dmf-function.yaml`.
 3. Add an entry to the `bad` list in `cases.yaml` with a `name`, the `twin`
    (the `name` of the good case that you copied), `dirs` (the new directory,
-   relative to `fixtures/`) and `expect` (text that the violation message
-   contains).
+   relative to `tests/conformance/fixtures/`) and `expect` (text that the
+   violation message contains). Add `args` if the case needs extra tool flags
+   (see the end of this section).
 4. Run `python3 -m unittest discover -s tests/conformance -v`. The new case
    appears as `test_bad_<name>`, with each `-` in the name changed to `_`.
 
-A case that the tool must accept goes under `fixtures/good/` and in the `good`
-list, with `name` and `dirs` only. The test count in the preceding table goes up by
-one for each case.
+A case that the tool must accept goes under `tests/conformance/fixtures/good/`
+and in the `good` list, with `name` and `dirs`.
+
+Both lists also take an optional `args` list of extra flags for
+`bin/dmf-function-conform`, such as `--revocation` or `--require-revocation`.
+The runner puts the flags before the fixture directories. It treats an
+argument that names an existing path under `tests/conformance/fixtures/` as
+that path and passes any other argument unchanged. The `revocation-fresh` case
+in `good` and the `revocation-missing` case in `bad` use `args`. `name`, `dirs`,
+`args` and, for bad cases, `twin` and `expect` are the only fields.
+
+The test count in the preceding table goes up by one for each case.
 
 ### What happens without Helm
 
